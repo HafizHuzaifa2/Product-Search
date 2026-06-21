@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Status Predictor</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    padding: 40px;
+}
+.container {
+    display: flex;
+    width: 100%;
+}
+.left, .right {
+    width: 50%;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    background: #007bff;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+.result-box {
+    padding: 20px;
+    background: #e9f7ef;
+    border-left: 5px solid #2ecc71;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h2>Input Order Details</h2>
+
+        <label>Grand Total</label>
+        <input id="grand_total" placeholder="Example: 2500">
+
+        <label>Payment Method</label>
+        <select id="payment_method">
+            <option value="cod">Cash on Delivery</option>
+            <option value="paid">Paid</option>
+        </select>
+
+        <label>Discount %</label>
+        <input id="discount_per" placeholder="Example: 10">
+
+        <label>Category Return Rate</label>
+        <input id="category_return_rate" placeholder="Example: 3">
+
+        <label>Past Orders</label>
+        <input id="past_orders" placeholder="Example: 5">
+
+        <label>Past Cancels</label>
+        <input id="past_cancels" placeholder="Example: 0">
+
+        <label>Past Refunds</label>
+        <input id="past_refunds" placeholder="Example: 1">
+
+        <label>Average Spend Per Customer</label>
+        <input id="avg_spend_customer" placeholder="Example: 1500">
+
+        <button onclick="predict()">Predict Status</button>
+    </div>
+
+    <div class="right">
+        <h2>Prediction Result</h2>
+        <div id="output" class="result-box">
+            Enter values and click Predict.
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Example frontend explanation system
+function predict() {
+    let gt = parseFloat(document.getElementById("grand_total").value);
+    let pm = document.getElementById("payment_method").value;
+    let dp = parseFloat(document.getElementById("discount_per").value);
+    let cr = parseFloat(document.getElementById("category_return_rate").value);
+    let po = parseFloat(document.getElementById("past_orders").value);
+    let pc = parseFloat(document.getElementById("past_cancels").value);
+    let pr = parseFloat(document.getElementById("past_refunds").value);
+    let avg = parseFloat(document.getElementById("avg_spend_customer").value);
+
+    // Dummy rules for frontend display (Backend Random Forest use karega)
+    let status = "complete";
+    let reason = "";
+
+    if (pc > 3 || pr > 2) {
+        status = "cancelled";
+        reason = "Customer ke past cancel/refund zyada hain";
+    } 
+    else if (pm === "cod" && gt > 5000) {
+        status = "cancelled";
+        reason = "COD + High amount risky hota hai";
+    } 
+    else {
+        status = "complete";
+        reason = "Customer ka history clean hai";
+    }
+
+    document.getElementById("output").innerHTML =
+        `<b>Predicted Status:</b> ${status.toUpperCase()} <br><br>
+         <b>Reason:</b> ${reason} <br><br>
+         <b>Suggestion:</b> High value COD orders ke liye verification call karain.`;
+}
+</script>
+
+</body>
+</html>
